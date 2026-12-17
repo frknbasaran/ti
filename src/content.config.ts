@@ -19,7 +19,7 @@ const devlog = defineCollection({
       title: z.string().max(70),
       description: z.string().max(170),
       date: z.coerce.date(),
-      game: z.enum(['slots-and-skulls', 'big-bang-therapy', 'project-r']).optional(),
+      game: z.enum(['slots-and-skulls', 'big-bang-therapy', 'rihtim', 'project-r']).optional(),
       heroImage: image().optional(),
       heroImageAlt: z.string().optional(),
       draft: z.boolean().default(false),

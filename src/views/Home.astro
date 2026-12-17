@@ -6,6 +6,7 @@ import { game, gameCopy as copy } from '../data/slots-and-skulls';
 import ProjectRCover from '../components/ProjectRCover.astro';
 import { game as projectR, gameCopy as projectRCopy } from '../data/project-r';
 import { game as bbt, gameCopy as bbtCopy } from '../data/big-bang-therapy';
+import { game as rihtim, gameCopy as rihtimCopy } from '../data/rihtim';
 import { homeQuote, reviewUrl } from '../data/reviews';
 import { ui } from '../i18n/ui';
 import { organizationLd, websiteLd } from '../lib/jsonld';
@@ -13,15 +14,19 @@ import { organizationLd, websiteLd } from '../lib/jsonld';
 const gamePath = `/${game.slug}/`;
 
 const text = {
-  title: 'Trina Interactive | Indie game studio behind Slots & Skulls and Big Bang Therapy',
+  title: 'Trina Interactive | Indie game studio behind Slots & Skulls, RIHTIM and Big Bang Therapy',
   description:
-    'Trina Interactive is a small indie game studio. Slots & Skulls, a turn-based roguelite built on a slot machine, is out now on Steam; Big Bang Therapy, a chill chain-reaction incremental, comes in Q1 2027. Windows, macOS and Linux.',
+    'Trina Interactive is a small indie game studio. Slots & Skulls, a turn-based roguelite built on a slot machine, is out now on Steam. RIHTIM: Istanbul Kiosk Simulator comes on January 21, 2027, with a free demo out now; Big Bang Therapy, a chill chain-reaction incremental, comes in Q1 2027. Windows, macOS and Linux.',
   intro: [
     'Trina Interactive is a small independent game studio.',
     'We made Slots & Skulls, a turn-based roguelite built on a slot machine, out now on Steam for Windows, macOS and Linux.',
-    'Now we are making Big Bang Therapy, a chill chain-reaction incremental, coming to Steam in Q1 2027.',
+    'Next is RIHTIM: Istanbul Kiosk Simulator, where you run a tiny kiosk on Istanbul’s Kadıköy waterfront in 2008. It comes to Steam on January 21, 2027, and its free demo is out now.',
+    'We are also making Big Bang Therapy, a chill chain-reaction incremental, coming to Steam in Q1 2027.',
   ],
   moreAboutBbt: 'More about Big Bang Therapy',
+  moreAboutRihtim: 'More about RIHTIM',
+  demo: 'Demo',
+  demoText: 'Free demo on Steam',
   bbtVideoLabel: 'Big Bang Therapy gameplay: one spark sets off a chain reaction across a field of neon bodies',
   contact: 'Say hi:',
   quoteSource: 'Steam review of the demo',
@@ -38,6 +43,31 @@ const text = {
 >
   <section class="section" aria-labelledby="games-label">
     <h2 class="label" id="games-label">{ui.games}</h2>
+
+    <article class="game">
+      <h3 class="game-title"><a href={`/${rihtim.slug}/`}>{rihtim.name}</a></h3>
+      <p class="game-desc">{rihtimCopy.tagline}</p>
+
+      <GameVideo
+        stem="rihtim-tost"
+        poster="/media/rihtim-tost-poster.jpg"
+        webmCodecs="av01.0.05M.08"
+        mp4Codecs="avc1.640028"
+        width={1280}
+        height={720}
+        label={ui.rihtimVideoLabel}
+      />
+
+      <div class="game-meta">
+        <div>
+          <span class="k">{ui.platforms}</span>
+          <span><a href={rihtim.steamUrl} rel="noopener">Steam</a> (Windows, macOS, Linux)</span>
+        </div>
+        <div><span class="k">{text.release}</span> <span>{rihtimCopy.releaseLabel}</span></div>
+        <div><span class="k">{text.demo}</span> <a href={rihtim.demoUrl} rel="noopener">{text.demoText}</a></div>
+        <div><span class="k">{ui.game}</span> <a href={`/${rihtim.slug}/`}>{text.moreAboutRihtim}</a></div>
+      </div>
+    </article>
 
     <article class="game">
       <h3 class="game-title"><a href={`/${bbt.slug}/`}>{bbt.name}</a></h3>

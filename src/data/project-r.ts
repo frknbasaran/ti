@@ -2,6 +2,10 @@
  * Project R facts. Unannounced: the name, this line and the graybox image are
  * all the site says about it.
  *
+ * Project R was announced in December 2026 as RIHTIM: Istanbul Kiosk Simulator and has its own
+ * page now (src/data/rihtim.ts, /rihtim/). This entry stays unlisted; it only keeps the old
+ * devlog posts, which still say Project R, out of the build.
+ *
  * `listed: false` takes Project R off the site: no /project-r/ page, no home or
  * footer entry, and its devlog posts are left out of every page, the RSS and
  * the sitemap, and its posts (src/content/devlog/project-r/) and images are not

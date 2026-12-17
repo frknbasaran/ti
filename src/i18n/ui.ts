@@ -19,6 +19,8 @@ export const ui = {
   playDemo: 'Play the free demo',
   moreAbout: 'More about Slots & Skulls',
   videoLabel: 'Slots & Skulls gameplay: stopping the slot machine’s wheels to attack the Skeleton Leader',
+  rihtimVideoLabel:
+    'RIHTIM gameplay: sucuk and cheese go onto the bread, a customer checks his watch at the window, and the tost comes off the press steaming',
   noPosts: 'No posts yet.',
   rss: 'RSS feed',
   readMore: 'Read',

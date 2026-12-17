@@ -1,6 +1,7 @@
 import { ORG_ID, SITE_URL, studio } from '../data/site';
 import { game, gameCopy } from '../data/slots-and-skulls';
 import { game as bbt, gameCopy as bbtCopy } from '../data/big-bang-therapy';
+import { game as rihtim, gameCopy as rihtimCopy } from '../data/rihtim';
 
 const abs = (p: string) => new URL(p, SITE_URL).href;
 
@@ -83,5 +84,28 @@ export function bigBangTherapyLd(pagePath: string, images: string[]) {
     publisher: orgRef,
     installUrl: bbt.steamUrl,
     sameAs: [bbt.steamUrl],
+  };
+}
+
+export function rihtimLd(pagePath: string, images: string[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoGame',
+    '@id': `${SITE_URL}/${rihtim.slug}/#game`,
+    name: rihtim.name,
+    description: rihtimCopy.short,
+    url: abs(pagePath),
+    image: images.map(abs),
+    genre: [...rihtim.genres],
+    gamePlatform: ['PC'],
+    operatingSystem: rihtim.operatingSystems.join(', '),
+    applicationCategory: 'Game',
+    playMode: ['SinglePlayer'],
+    inLanguage: [...rihtim.languageCodes],
+    datePublished: rihtim.release.isoDate,
+    author: orgRef,
+    publisher: orgRef,
+    installUrl: rihtim.steamUrl,
+    sameAs: [rihtim.steamUrl],
   };
 }

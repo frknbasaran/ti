@@ -3,6 +3,7 @@ import { studio } from '../data/site';
 import { game } from '../data/slots-and-skulls';
 import { game as projectR } from '../data/project-r';
 import { game as bigBangTherapy } from '../data/big-bang-therapy';
+import { game as rihtim } from '../data/rihtim';
 import { ui } from '../i18n/ui';
 import { getPublishedPosts } from '../lib/devlog';
 
@@ -11,6 +12,7 @@ const hasPosts = (await getPublishedPosts()).length > 0;
 
 const current = Astro.url.pathname;
 const navItems = [
+  { href: `/${rihtim.slug}/`, label: rihtim.shortName },
   { href: `/${bigBangTherapy.slug}/`, label: bigBangTherapy.name },
   { href: `/${game.slug}/`, label: game.name },
   { href: game.wikiPath, label: ui.wiki },

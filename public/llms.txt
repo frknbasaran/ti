@@ -1,6 +1,6 @@
 # Trina Interactive
 
-> Trina Interactive is a small independent game studio. It develops and publishes Slots & Skulls, a turn-based roguelite built on a slot machine (out now), and Big Bang Therapy, a chill chain-reaction incremental, for Windows, macOS and Linux on Steam.
+> Trina Interactive is a small independent game studio. It develops and publishes Slots & Skulls, a turn-based roguelite built on a slot machine (out now), RIHTIM: Istanbul Kiosk Simulator, a kiosk simulator set on Istanbul's Kadıköy waterfront in 2008 (free demo out now), and Big Bang Therapy, a chill chain-reaction incremental, for Windows, macOS and Linux on Steam.
 
 Facts on this site come from the Steam store page and the studio's press kit. Contact: hi@trinainteractive.com
 
@@ -10,6 +10,9 @@ Facts on this site come from the Steam store page and the studio's press kit. Co
 - [Slots & Skulls on Steam](https://store.steampowered.com/app/4428910/Slots__Skulls/): store page (app 4428910), Windows, macOS, Linux.
 - [Slots & Skulls Demo on Steam](https://store.steampowered.com/app/4988090/Slots__Skulls_Demo/): free demo.
 - [Slots & Skulls Wiki](https://trinainteractive.com/slots-and-skulls/wiki/): reference for every symbol, powerup, cat, modifier, enemy, boss, level and challenge, plus the rules (damage types, shields, crits, statuses, shop, kill boxes, anvil odds, duels). Generated from the game's own data.
+- [RIHTIM: Istanbul Kiosk Simulator](https://trinainteractive.com/rihtim/): Run a tiny kiosk on Istanbul's Kadıköy waterfront in 2008. Stock the shelves and set your prices before the ferry docks. Sell papers, top up transit cards, press tost and count out change. Steam lists the release as January 21, 2027. A free demo is available on Steam.
+- [RIHTIM: Istanbul Kiosk Simulator on Steam](https://store.steampowered.com/app/5391040/RIHTIM_Istanbul_Kiosk_Simulator/): store page (app 5391040), Windows, macOS, Linux.
+- [RIHTIM: Istanbul Kiosk Simulator Demo on Steam](https://store.steampowered.com/app/5610340/RIHTIM_Istanbul_Kiosk_Simulator_Demo/): free demo.
 - [Big Bang Therapy](https://trinainteractive.com/big-bang-therapy/): A chill chain-reaction incremental. Drop a single spark, watch neon stars set each other off, collect the ore, grow your lab and blow up seven galaxies. Steam lists the release as Q1 2027.
 - [Big Bang Therapy on Steam](https://store.steampowered.com/app/5738660/Big_Bang_Therapy/): store page (app 5738660), Windows, macOS, Linux.
 
@@ -23,6 +26,20 @@ Facts on this site come from the Steam store page and the studio's press kit. Co
 - Online 1v1 with a Steam friend, including a Duel Only mode
 - Auto Mode, Auto 2X Mode, and Full Auto Mode in Endless Mode
 - Full controller support; 27 supported languages including English and Turkish
+
+## Key facts about RIHTIM: Istanbul Kiosk Simulator
+
+- Developer and publisher: Trina Interactive
+- Genre: simulation, casual; a first-person kiosk simulator
+- Setting: the quay in front of the Kadıköy ferry pier, Istanbul, 2008 ("rıhtım" is Turkish for quay)
+- The ferries follow the real 2008 timetable; mornings, lunchtimes and evenings each have their own rush
+- You stock shelves, set prices, sell newspapers, top up Akbil transit passes and count out change
+- Food: tost, döner, ıslak hamburger, ayran, tea
+- Growth: order stock on the kiosk computer, buy a drinks fridge, open a second window, hire help, get a permit for tables, umbrellas and heaters on the quay
+- Customers leave reviews; prices, waiting time and a clean counter affect the rating
+- The quay's cats come for a bit of sucuk and can be picked up
+- Single-player, partial controller support
+- Languages: English, Turkish, Japanese, Traditional Chinese
 
 ## Key facts about Big Bang Therapy
 

@@ -54,7 +54,7 @@ const shotUrls = (
     <GameVideo />
 
     <div class="cta">
-      <a class="button" href={game.steamUrl} rel="noopener">{ui.wishlist}</a>
+      <a class="button" href={game.steamUrl} rel="noopener">{ui.buy}</a>
       <a class="button button--ghost" href={game.demoUrl} rel="noopener">{ui.playDemo}</a>
       <a class="button button--ghost" href={game.wikiPath}>{ui.wiki}</a>
     </div>
@@ -67,6 +67,10 @@ const shotUrls = (
         <div><span class="k">{text.developer}</span> <span>{game.developer}</span></div>
         <div><span class="k">{text.publisher}</span> <span>{game.publisher}</span></div>
         <div><span class="k">{text.release}</span> <span>{copy.releaseLabel}</span></div>
+        <div>
+          <span class="k">{ui.steamReviews}</span>
+          <a href={game.steamReviews.url} rel="noopener">{game.steamReviews.summary} ({game.steamReviews.total} user reviews)</a>
+        </div>
         <div>
           <span class="k">{text.platforms}</span>
           <span><a href={game.steamUrl} rel="noopener">Steam</a>: {game.operatingSystems.join(', ')}</span>

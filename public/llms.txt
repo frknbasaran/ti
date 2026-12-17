@@ -1,12 +1,12 @@
 # Trina Interactive
 
-> Trina Interactive is a small independent game studio. It develops and publishes Slots & Skulls, a turn-based roguelite built on a slot machine, and Big Bang Therapy, a chill chain-reaction incremental, for Windows, macOS and Linux on Steam.
+> Trina Interactive is a small independent game studio. It develops and publishes Slots & Skulls, a turn-based roguelite built on a slot machine (out now), and Big Bang Therapy, a chill chain-reaction incremental, for Windows, macOS and Linux on Steam.
 
 Facts on this site come from the Steam store page and the studio's press kit. Contact: hi@trinainteractive.com
 
 ## Games
 
-- [Slots & Skulls](https://trinainteractive.com/slots-and-skulls/): A turn-based roguelite built on a slot machine. Stop the machine to attack, win fights for chests, and upgrade what drops at the forge (if you dare). Or invite a friend and fight them. Steam lists the release date as November 4, 2026. A free demo is available on Steam.
+- [Slots & Skulls](https://trinainteractive.com/slots-and-skulls/): A turn-based roguelite built on a slot machine. Stop the machine to attack, win fights for chests, and upgrade what drops at the forge (if you dare). Or invite a friend and fight them. Released on Steam on November 4, 2026; Steam reviews: Very Positive (51 user reviews, December 2026). A free demo is available on Steam.
 - [Slots & Skulls on Steam](https://store.steampowered.com/app/4428910/Slots__Skulls/): store page (app 4428910), Windows, macOS, Linux.
 - [Slots & Skulls Demo on Steam](https://store.steampowered.com/app/4988090/Slots__Skulls_Demo/): free demo.
 - [Slots & Skulls Wiki](https://trinainteractive.com/slots-and-skulls/wiki/): reference for every symbol, powerup, cat, modifier, enemy, boss, level and challenge, plus the rules (damage types, shields, crits, statuses, shop, kill boxes, anvil odds, duels). Generated from the game's own data.

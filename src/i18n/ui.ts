@@ -14,6 +14,8 @@ export const ui = {
   homeLink: 'Trina Interactive home',
   logoAlt: 'Pati, the white pixel-art cat of Trina Interactive',
   wishlist: 'Wishlist on Steam',
+  buy: 'Buy on Steam',
+  steamReviews: 'Reviews',
   playDemo: 'Play the free demo',
   moreAbout: 'More about Slots & Skulls',
   videoLabel: 'Slots & Skulls gameplay: stopping the slot machine’s wheels to attack a skeleton',

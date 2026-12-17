@@ -5,7 +5,7 @@
  * - Steam store page / appdetails API for app 4428910 (English)
  * - PRESS_KIT/Information.txt
  *
- * When the game launches, update `release` (status + wording) here.
+ * Released on Steam on 2026-11-04. Refresh `steamReviews` from the store page now and then.
  */
 export const game = {
   slug: 'slots-and-skulls',
@@ -16,12 +16,19 @@ export const game = {
   demoUrl: 'https://store.steampowered.com/app/4988090/Slots__Skulls_Demo/',
   developer: 'Trina Interactive',
   publisher: 'Trina Interactive',
-  /** From Steam: "Coming soon", 4 Nov, 2026. */
+  /** From Steam: released 4 Nov, 2026. */
   release: {
-    comingSoon: true,
+    comingSoon: false,
     isoDate: '2026-11-04',
   },
   operatingSystems: ['Windows', 'macOS', 'Linux'],
+  /** Steam's review summary for the full game (store page, all languages). No rating structured data: self-serving. */
+  steamReviews: {
+    summary: 'Very Positive',
+    total: 51,
+    asOf: 'December 17, 2026',
+    url: 'https://steamcommunity.com/app/4428910/reviews/',
+  },
   /** Genre as listed in the press kit (Information.txt). */
   genres: ['Roguelite', 'Turn-Based Strategy'],
   /** Steam genres. */
@@ -116,7 +123,7 @@ export const gameCopy: GameCopy = {
     'A turn-based roguelite built on a slot machine. Spin to attack, open chests for new symbols, strike deals with cats, and risk your symbols at the anvil.',
   metaDescription:
     'Slots & Skulls is a turn-based roguelite built on a slot machine. 112 symbols, a merciless forge, cat pacts and 1v1 duels. Windows, macOS and Linux on Steam.',
-  releaseLabel: 'November 4, 2026 (coming soon on Steam)',
+  releaseLabel: 'November 4, 2026',
   sections: [
     {
       heading: 'Your weapon is a slot machine',
@@ -211,8 +218,8 @@ export const gameCopy: GameCopy = {
       a: 'A turn-based roguelite built on a slot machine. You build the pool of symbols your slot machine can land on, stop its wheels to attack, win chests after fights and upgrade symbols at the forge, where a failed upgrade destroys the symbol.',
     },
     {
-      q: 'When does Slots & Skulls come out?',
-      a: 'Steam lists the release date as November 4, 2026.',
+      q: 'When did Slots & Skulls come out?',
+      a: 'On November 4, 2026, on Steam.',
     },
     {
       q: 'Which platforms is it on?',

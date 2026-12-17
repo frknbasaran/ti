@@ -15,11 +15,11 @@ const gamePath = `/${game.slug}/`;
 const text = {
   title: 'Trina Interactive | Indie game studio behind Slots & Skulls and Big Bang Therapy',
   description:
-    'Trina Interactive is a small indie game studio making Slots & Skulls, a turn-based roguelite built on a slot machine, and Big Bang Therapy, a chill chain-reaction incremental, for Windows, macOS and Linux on Steam.',
+    'Trina Interactive is a small indie game studio. Slots & Skulls, a turn-based roguelite built on a slot machine, is out now on Steam; Big Bang Therapy, a chill chain-reaction incremental, comes in Q1 2027. Windows, macOS and Linux.',
   intro: [
     'Trina Interactive is a small independent game studio.',
-    'We are making Slots & Skulls, a turn-based roguelite built on a slot machine, coming to Steam for Windows, macOS and Linux.',
-    'We are also making Big Bang Therapy, a chill chain-reaction incremental, coming to Steam in Q1 2027.',
+    'We made Slots & Skulls, a turn-based roguelite built on a slot machine, out now on Steam for Windows, macOS and Linux.',
+    'Now we are making Big Bang Therapy, a chill chain-reaction incremental, coming to Steam in Q1 2027.',
   ],
   moreAboutBbt: 'More about Big Bang Therapy',
   bbtVideoLabel: 'Big Bang Therapy gameplay: one spark sets off a chain reaction across a field of neon bodies',
@@ -80,6 +80,10 @@ const text = {
           <span><a href={game.steamUrl} rel="noopener">Steam</a> (Windows, macOS, Linux)</span>
         </div>
         <div><span class="k">{text.release}</span> <span>{copy.releaseLabel}</span></div>
+        <div>
+          <span class="k">{ui.steamReviews}</span>
+          <a href={game.steamReviews.url} rel="noopener">{game.steamReviews.summary} ({game.steamReviews.total} user reviews)</a>
+        </div>
         <div><span class="k">{ui.game}</span> <a href={gamePath}>{ui.moreAbout}</a></div>
         <div><span class="k">{ui.wiki}</span> <a href={game.wikiPath}>{ui.wikiText}</a></div>
         <div><span class="k">{ui.pressKit}</span> <a href="/presskit/">{ui.pressKit}</a></div>

@@ -242,7 +242,7 @@ main {
 .game-video {
   width: 100%;
   height: auto;
-  aspect-ratio: 1280 / 832;
+  aspect-ratio: 16 / 9;
   display: block;
   border-radius: 6px;
   margin-bottom: 28px;

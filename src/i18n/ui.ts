@@ -18,7 +18,7 @@ export const ui = {
   steamReviews: 'Reviews',
   playDemo: 'Play the free demo',
   moreAbout: 'More about Slots & Skulls',
-  videoLabel: 'Slots & Skulls gameplay: stopping the slot machine’s wheels to attack a skeleton',
+  videoLabel: 'Slots & Skulls gameplay: stopping the slot machine’s wheels to attack the Skeleton Leader',
   noPosts: 'No posts yet.',
   rss: 'RSS feed',
   readMore: 'Read',

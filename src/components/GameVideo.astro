@@ -9,15 +9,21 @@ export interface Props {
   width?: number;
   height?: number;
   label?: string;
+  /** RFC 6381 codec strings; they must match the files' profile and level. */
+  webmCodecs?: string;
+  mp4Codecs?: string;
 }
 
-// Defaults = the Slots & Skulls fight clip (poster: palette PNG, ~90 KB).
+// Defaults = the Slots & Skulls boss fight clip: raw 1080p60 trailer footage (t_open, 0.8-7.6 s)
+// scaled to 720p60. AV1 level 4.0 and H.264 High 4.2.
 const {
   stem = 'slots-and-skulls-fight',
-  poster = '/media/slots-and-skulls-fight-poster.png',
+  poster = '/media/slots-and-skulls-fight-poster.jpg',
   width = 1280,
-  height = 832,
+  height = 720,
   label = ui.videoLabel,
+  webmCodecs = 'av01.0.08M.08',
+  mp4Codecs = 'avc1.64002a',
 } = Astro.props;
 ---
 
@@ -34,6 +40,6 @@ const {
   height={height}
   aria-label={label}
 >
-  <source src={`/media/${stem}.webm`} type='video/webm; codecs="av01.0.05M.08"' />
-  <source src={`/media/${stem}.mp4`} type='video/mp4; codecs="avc1.640028"' />
+  <source src={`/media/${stem}.webm`} type={`video/webm; codecs="${webmCodecs}"`} />
+  <source src={`/media/${stem}.mp4`} type={`video/mp4; codecs="${mp4Codecs}"`} />
 </video>

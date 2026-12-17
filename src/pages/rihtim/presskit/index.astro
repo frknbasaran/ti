@@ -1,0 +1,154 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { studio } from '../../../data/site';
+import { game, gameCopy as copy } from '../../../data/rihtim';
+import { art, demoScreenshots, fullGameScreenshots } from '../../../data/rihtim-presskit';
+
+const ogImage = {
+  url: '/og/rihtim.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'RIHTIM: Istanbul Kiosk Simulator logo beside a customer and a ginger cat at the kiosk counter, with tea, a döner sandwich and a ferry behind them.',
+};
+
+const facts: [string, string, string?][] = [
+  ['Developer', game.developer],
+  ['Publisher', game.publisher],
+  ['Release date', copy.releaseLabel],
+  ['Platforms', `${game.operatingSystems.join(', ')} (Steam)`],
+  ['Genre', game.genres.join(', ')],
+  ['Modes', copy.facts.modes],
+  ['Controller', copy.facts.controller],
+  ['Languages', copy.facts.languages],
+  ['Steam', 'Store page', game.steamUrl],
+  ['Demo', 'Free demo on Steam', game.demoUrl],
+  ['Game page', 'trinainteractive.com/rihtim', `/${game.slug}/`],
+  ['Contact', studio.email, `mailto:${studio.email}`],
+];
+
+const groups = [
+  { id: 'demo-screenshots', title: 'Demo screenshots', note: 'The free demo lasts one in-game day.', shots: demoScreenshots },
+  {
+    id: 'full-game-screenshots',
+    title: 'Full game screenshots',
+    note: 'Tea, döner, prepaid cards and terrace seating are features of the full game.',
+    shots: fullGameScreenshots,
+  },
+];
+
+const fileType = (file: string) => (file.split('.').pop() ?? '').toUpperCase();
+---
+
+<BaseLayout
+  title="RIHTIM: Istanbul Kiosk Simulator Press Kit | Trina Interactive"
+  description="Press kit for RIHTIM: Istanbul Kiosk Simulator by Trina Interactive: fact sheet, description, demo and full game screenshots, key art, logo, trailer and contact details."
+  path={game.pressKitPath}
+  ogImage={ogImage}
+>
+  <article class="section section--wide prose">
+    <h1 class="page-title">{game.name} press kit</h1>
+    <p class="lead">{copy.tagline}</p>
+
+    <div class="cta">
+      <a class="button" href={game.pressKitDrive} rel="noopener">Download all (Google Drive)</a>
+      <a class="button button--ghost" href={`mailto:${studio.email}`}>{studio.email}</a>
+    </div>
+
+    <section aria-labelledby="factsheet">
+      <h2 id="factsheet">Fact sheet</h2>
+      <table class="specs">
+        <tbody>
+          {
+            facts.map(([k, v, href]) => (
+              <tr>
+                <th scope="row">{k}</th>
+                <td>{href ? <a href={href} rel={href.startsWith('http') ? 'noopener' : undefined}>{v}</a> : v}</td>
+              </tr>
+            ))
+          }
+          <tr>
+            <th scope="row">PDF</th>
+            <td>
+              <a href={game.factSheetEn} rel="noopener">Fact sheet (English)</a>,{' '}
+              <a href={game.factSheetTr} rel="noopener" lang="tr" hreflang="tr">Basın bilgileri (Türkçe)</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="description">
+      <h2 id="description">Description</h2>
+      <p>{copy.short}</p>
+      {
+        copy.sections.map((sec) => (
+          <>
+            <h3>{sec.heading}</h3>
+            {sec.paragraphs.map((p) => <p>{p}</p>)}
+          </>
+        ))
+      }
+    </section>
+
+    <section aria-labelledby="videos">
+      <h2 id="videos">Videos</h2>
+      <p>
+        The official trailer is on the <a href={game.steamUrl} rel="noopener">Steam store page</a>. The trailer file
+        (English) and two silent 12-second gameplay edits, landscape and portrait, are in the{' '}
+        <a href={game.pressKitDrive} rel="noopener">press kit folder</a>. The trailer includes full game features;
+        the gameplay edits show activities in the demo. Short gameplay clip:{' '}
+        <a href="/media/rihtim-tost.mp4">MP4</a>, <a href="/media/rihtim-tost.webm">WebM (AV1)</a>.
+      </p>
+    </section>
+
+    {
+      groups.map((group) => (
+        <section aria-labelledby={group.id}>
+          <h2 id={group.id}>{group.title}</h2>
+          <p class="muted">{group.note} Select an image for the full-size file.</p>
+          <div class="gallery">
+            {group.shots.map((s) => (
+              <figure>
+                <a href={s.file}>
+                  <Image src={s.src} alt={s.alt} widths={[480, 960]} sizes="(max-width: 600px) 100vw, 300px" loading="lazy" />
+                </a>
+                <figcaption>
+                  {s.src.width}×{s.src.height} {fileType(s.file)}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <section aria-labelledby="art">
+      <h2 id="art">Key art and logo</h2>
+      <div class="gallery gallery--fit">
+        {
+          art.map((a) => (
+            <figure>
+              <a href={a.file}>
+                <Image src={a.src} alt={a.alt} widths={[480, 960]} sizes="(max-width: 600px) 100vw, 300px" loading="lazy" />
+              </a>
+              <figcaption>
+                {a.name}, {a.src.width}×{a.src.height} {fileType(a.file)}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="muted" style="margin-top: 16px;">Image credit: {game.name} / {studio.name}</p>
+    </section>
+
+    <section aria-labelledby="studio">
+      <h2 id="studio">About Trina Interactive</h2>
+      <p>
+        Trina Interactive is a small independent game studio and the developer and publisher of {game.name}.
+        Website: <a href="/">trinainteractive.com</a>. Contact: <a href={`mailto:${studio.email}`}>{studio.email}</a>.
+      </p>
+      <p>Other press kits: <a href="/presskit/">Slots &amp; Skulls</a>.</p>
+    </section>
+  </article>
+</BaseLayout>

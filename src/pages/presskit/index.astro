@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { studio } from '../../data/site';
 import { game, gameCopy as copy } from '../../data/slots-and-skulls';
 import { art, characters, screenshots } from '../../data/media';
+import { game as rihtim } from '../../data/rihtim';
 
 // Each thumbnail links to the original, untouched file.
 const shots = screenshots.map((s) => ({ ...s, href: s.file }));
@@ -140,6 +141,7 @@ const facts: [string, string, string?][] = [
         Trina Interactive is a small independent game studio and the developer and publisher of Slots &amp; Skulls.
         Website: <a href="/">trinainteractive.com</a>. Contact: <a href={`mailto:${studio.email}`}>{studio.email}</a>.
       </p>
+      <p>Other press kits: <a href={rihtim.pressKitPath}>{rihtim.name}</a>.</p>
     </section>
   </article>
 </BaseLayout>

@@ -4,6 +4,7 @@
  * Sources (do not add anything that is not in one of these):
  * - Steam store page / appdetails API for app 5391040 (English), public since 2026-12-17
  * - The demo's store page, app 5610340 (released 2026-12-17)
+ * - The press kit folder on Google Drive (00-Readme.txt) for what the demo covers
  * - The game itself for the languages (Turkish, English, Japanese, Traditional Chinese; same list as Steam)
  *
  * The copy is Steam's, word for word: short description and the six "About This Game" blocks.
@@ -23,6 +24,11 @@ export const game = {
   steamAppId: 5391040,
   demoUrl: 'https://store.steampowered.com/app/5610340/RIHTIM_Istanbul_Kiosk_Simulator_Demo/',
   demoAppId: 5610340,
+  pressKitPath: '/rihtim/presskit/',
+  /** Public Google Drive folder "Press Kit - RIHTIM: Istanbul Kiosk Simulator" and its two fact sheets. */
+  pressKitDrive: 'https://drive.google.com/drive/folders/1Jz8Z_10r-qbtgvViMtzpCR3ag1yfeaUL?usp=sharing',
+  factSheetEn: 'https://drive.google.com/file/d/14PK6OSA6oHdFPT0pu9SPklCKjigz3IPF/view',
+  factSheetTr: 'https://drive.google.com/file/d/1RZu3tq-1QcpE-HLwrA8jOMDzqLQpLHj1/view',
   developer: 'Trina Interactive',
   publisher: 'Trina Interactive',
   /** From Steam: "Coming soon", 21 Jan, 2027. */

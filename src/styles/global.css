@@ -49,7 +49,7 @@ main {
 /* Brand: the splash wordmark (93×40 art px) at a whole-pixel scale --k, with Pati
    (pati-idle.gif is 68×29 art px drawn at 5×) sitting on it where the animation ends. */
 .brand {
-  --k: 4;
+  --k: 1;
   display: flex;
   justify-content: center;
   margin-top: 112px;
@@ -85,7 +85,7 @@ main {
 }
 
 .brand--small {
-  --k: 2;
+  --k: 1;
   margin-top: 72px;
   margin-bottom: 72px;
 }
@@ -462,7 +462,7 @@ main {
 @media (max-width: 600px) {
   /* On a phone the home logo is the same size as on every other page. */
   .brand {
-    --k: 2;
+    --k: 1;
     margin-top: 64px;
     margin-bottom: 56px;
   }

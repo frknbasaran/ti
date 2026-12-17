@@ -1,5 +1,6 @@
 import { ORG_ID, SITE_URL, studio } from '../data/site';
 import { game, gameCopy } from '../data/slots-and-skulls';
+import { game as bbt, gameCopy as bbtCopy } from '../data/big-bang-therapy';
 
 const abs = (p: string) => new URL(p, SITE_URL).href;
 
@@ -60,5 +61,27 @@ export function videoGameLd(pagePath: string, images: string[]) {
     publisher: orgRef,
     installUrl: game.steamUrl,
     sameAs: [game.steamUrl, studio.x],
+  };
+}
+
+export function bigBangTherapyLd(pagePath: string, images: string[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoGame',
+    '@id': `${SITE_URL}/${bbt.slug}/#game`,
+    name: bbt.name,
+    description: bbtCopy.short,
+    url: abs(pagePath),
+    image: images.map(abs),
+    genre: [...bbt.genres],
+    gamePlatform: ['PC'],
+    operatingSystem: bbt.operatingSystems.join(', '),
+    applicationCategory: 'Game',
+    playMode: ['SinglePlayer'],
+    inLanguage: [...bbt.languageCodes],
+    author: orgRef,
+    publisher: orgRef,
+    installUrl: bbt.steamUrl,
+    sameAs: [bbt.steamUrl],
   };
 }

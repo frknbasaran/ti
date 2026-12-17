@@ -5,6 +5,7 @@ import { studio } from '../data/site';
 import { game, gameCopy as copy } from '../data/slots-and-skulls';
 import ProjectRCover from '../components/ProjectRCover.astro';
 import { game as projectR, gameCopy as projectRCopy } from '../data/project-r';
+import { game as bbt, gameCopy as bbtCopy } from '../data/big-bang-therapy';
 import { homeQuote, reviewUrl } from '../data/reviews';
 import { ui } from '../i18n/ui';
 import { organizationLd, websiteLd } from '../lib/jsonld';
@@ -12,13 +13,16 @@ import { organizationLd, websiteLd } from '../lib/jsonld';
 const gamePath = `/${game.slug}/`;
 
 const text = {
-  title: 'Trina Interactive | Indie game studio behind Slots & Skulls',
+  title: 'Trina Interactive | Indie game studio behind Slots & Skulls and Big Bang Therapy',
   description:
-    'Trina Interactive is a small indie game studio making Slots & Skulls, a turn-based roguelite built on a slot machine, for Windows, macOS and Linux on Steam.',
+    'Trina Interactive is a small indie game studio making Slots & Skulls, a turn-based roguelite built on a slot machine, and Big Bang Therapy, a chill chain-reaction incremental, for Windows, macOS and Linux on Steam.',
   intro: [
     'Trina Interactive is a small independent game studio.',
     'We are making Slots & Skulls, a turn-based roguelite built on a slot machine, coming to Steam for Windows, macOS and Linux.',
+    'We are also making Big Bang Therapy, a chill chain-reaction incremental, coming to Steam in Q1 2027.',
   ],
+  moreAboutBbt: 'More about Big Bang Therapy',
+  bbtVideoLabel: 'Big Bang Therapy gameplay: one spark sets off a chain reaction across a field of neon bodies',
   contact: 'Say hi:',
   quoteSource: 'Steam review of the demo',
   release: 'Release',
@@ -34,6 +38,28 @@ const text = {
 >
   <section class="section" aria-labelledby="games-label">
     <h2 class="label" id="games-label">{ui.games}</h2>
+
+    <article class="game">
+      <h3 class="game-title"><a href={`/${bbt.slug}/`}>{bbt.name}</a></h3>
+      <p class="game-desc">{bbtCopy.tagline}</p>
+
+      <GameVideo
+        stem="big-bang-therapy-chain"
+        poster="/media/big-bang-therapy-chain-poster.jpg"
+        width={1280}
+        height={720}
+        label={text.bbtVideoLabel}
+      />
+
+      <div class="game-meta">
+        <div>
+          <span class="k">{ui.platforms}</span>
+          <span><a href={bbt.steamUrl} rel="noopener">Steam</a> (Windows, macOS, Linux)</span>
+        </div>
+        <div><span class="k">{text.release}</span> <span>{bbtCopy.releaseLabel}</span></div>
+        <div><span class="k">{ui.game}</span> <a href={`/${bbt.slug}/`}>{text.moreAboutBbt}</a></div>
+      </div>
+    </article>
 
     <article class="game">
       <h3 class="game-title"><a href={gamePath}>{game.name}</a></h3>

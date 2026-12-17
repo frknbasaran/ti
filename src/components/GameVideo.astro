@@ -1,22 +1,39 @@
 ---
 import { ui } from '../i18n/ui';
 
-// Poster = first frame of the clip (palette PNG, ~90 KB), so it blends into playback.
-const poster = '/media/slots-and-skulls-fight-poster.png';
+export interface Props {
+  /** File name stem under /media/: `<stem>.webm` (AV1) and `<stem>.mp4` (H.264). */
+  stem?: string;
+  /** First frame of the clip, so it blends into playback. */
+  poster?: string;
+  width?: number;
+  height?: number;
+  label?: string;
+}
+
+// Defaults = the Slots & Skulls fight clip (poster: palette PNG, ~90 KB).
+const {
+  stem = 'slots-and-skulls-fight',
+  poster = '/media/slots-and-skulls-fight-poster.png',
+  width = 1280,
+  height = 832,
+  label = ui.videoLabel,
+} = Astro.props;
 ---
 
 <video
   class="game-video"
+  style={`aspect-ratio: ${width} / ${height}`}
   autoplay
   muted
   loop
   playsinline
   preload="metadata"
   poster={poster}
-  width="1280"
-  height="832"
-  aria-label={ui.videoLabel}
+  width={width}
+  height={height}
+  aria-label={label}
 >
-  <source src="/media/slots-and-skulls-fight.webm" type='video/webm; codecs="av01.0.05M.08"' />
-  <source src="/media/slots-and-skulls-fight.mp4" type='video/mp4; codecs="avc1.640028"' />
+  <source src={`/media/${stem}.webm`} type='video/webm; codecs="av01.0.05M.08"' />
+  <source src={`/media/${stem}.mp4`} type='video/mp4; codecs="avc1.640028"' />
 </video>

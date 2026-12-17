@@ -1,6 +1,6 @@
 # Trina Interactive
 
-> Trina Interactive is a small independent game studio. It develops and publishes Slots & Skulls, a turn-based roguelite built on a slot machine, for Windows, macOS and Linux on Steam.
+> Trina Interactive is a small independent game studio. It develops and publishes Slots & Skulls, a turn-based roguelite built on a slot machine, and Big Bang Therapy, a chill chain-reaction incremental, for Windows, macOS and Linux on Steam.
 
 Facts on this site come from the Steam store page and the studio's press kit. Contact: hi@trinainteractive.com
 
@@ -10,6 +10,8 @@ Facts on this site come from the Steam store page and the studio's press kit. Co
 - [Slots & Skulls on Steam](https://store.steampowered.com/app/4428910/Slots__Skulls/): store page (app 4428910), Windows, macOS, Linux.
 - [Slots & Skulls Demo on Steam](https://store.steampowered.com/app/4988090/Slots__Skulls_Demo/): free demo.
 - [Slots & Skulls Wiki](https://trinainteractive.com/slots-and-skulls/wiki/): reference for every symbol, powerup, cat, modifier, enemy, boss, level and challenge, plus the rules (damage types, shields, crits, statuses, shop, kill boxes, anvil odds, duels). Generated from the game's own data.
+- [Big Bang Therapy](https://trinainteractive.com/big-bang-therapy/): A chill chain-reaction incremental. Drop a single spark, watch neon stars set each other off, collect the ore, grow your lab and blow up seven galaxies. Steam lists the release as Q1 2027.
+- [Big Bang Therapy on Steam](https://store.steampowered.com/app/5738660/Big_Bang_Therapy/): store page (app 5738660), Windows, macOS, Linux.
 
 ## Key facts about Slots & Skulls
 
@@ -21,6 +23,16 @@ Facts on this site come from the Steam store page and the studio's press kit. Co
 - Online 1v1 with a Steam friend, including a Duel Only mode
 - Auto Mode, Auto 2X Mode, and Full Auto Mode in Endless Mode
 - Full controller support; 27 supported languages including English and Turkish
+
+## Key facts about Big Bang Therapy
+
+- Developer and publisher: Trina Interactive
+- Genre: chain-reaction incremental, casual
+- 59 sectors across 7 galaxies, each galaxy ends with a boss
+- Actions: charge (hold to grow the blast), rocket rain, kin (blow up one kind at once)
+- Upgrades bought with ore in the LAB, a branching upgrade tree
+- Single-player, full controller support
+- Languages: English, Turkish, Japanese, Traditional Chinese
 
 ## Press
 

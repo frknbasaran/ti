@@ -1,0 +1,150 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GameVideo from '../components/GameVideo.astro';
+import { game, gameCopy as copy } from '../data/big-bang-therapy';
+import { screenshots } from '../data/big-bang-therapy-media';
+import { ui } from '../i18n/ui';
+import { bigBangTherapyLd } from '../lib/jsonld';
+
+const path = `/${game.slug}/`;
+
+const ogImage = {
+  url: '/og/big-bang-therapy.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Big Bang Therapy logo next to a glowing spiral galaxy of neon gems.',
+};
+
+const text = {
+  title: 'Big Bang Therapy: a chain-reaction incremental | Trina Interactive',
+  about: 'About the game',
+  details: 'Details',
+  developer: 'Developer',
+  publisher: 'Publisher',
+  release: 'Release date',
+  platforms: 'Platforms',
+  genre: 'Genre',
+  modes: 'Modes',
+  controller: 'Controller',
+  languages: 'Languages',
+  screenshots: 'Screenshots',
+  tags: 'Steam tags',
+  requirements: 'System requirements',
+  faq: 'FAQ',
+  videoLabel: 'Big Bang Therapy gameplay: one spark sets off a chain reaction across a field of neon bodies',
+};
+
+// Stable, crawlable image URLs for structured data.
+const shotUrls = (
+  await Promise.all(screenshots.map((sh) => getImage({ src: sh.src, width: 1280, format: 'jpg' })))
+).map((img) => img.src);
+---
+
+<BaseLayout
+  title={text.title}
+  description={copy.metaDescription}
+  path={path}
+  ogImage={ogImage}
+  jsonLd={[bigBangTherapyLd(path, [ogImage.url, ...shotUrls])]}
+>
+  <article class="section">
+    <h1 class="page-title">{game.name}</h1>
+    <p class="lead">{copy.short}</p>
+
+    <GameVideo
+      stem="big-bang-therapy-chain"
+      poster="/media/big-bang-therapy-chain-poster.jpg"
+      width={1280}
+      height={720}
+      label={text.videoLabel}
+    />
+
+    <div class="cta">
+      <a class="button" href={game.steamUrl} rel="noopener">{ui.wishlist}</a>
+    </div>
+
+    <section aria-labelledby="details" class="prose">
+      <h2 id="details">{text.details}</h2>
+      <div class="game-meta">
+        <div><span class="k">{text.developer}</span> <span>{game.developer}</span></div>
+        <div><span class="k">{text.publisher}</span> <span>{game.publisher}</span></div>
+        <div><span class="k">{text.release}</span> <span>{copy.releaseLabel}</span></div>
+        <div>
+          <span class="k">{text.platforms}</span>
+          <span><a href={game.steamUrl} rel="noopener">Steam</a>: {game.operatingSystems.join(', ')}</span>
+        </div>
+        <div><span class="k">{text.genre}</span> <span>{game.genres.join(', ')}</span></div>
+        <div><span class="k">{text.modes}</span> <span>{copy.facts.modes}</span></div>
+        <div><span class="k">{text.controller}</span> <span>{copy.facts.controller}</span></div>
+        <div><span class="k">{text.languages}</span> <span>{copy.facts.languages}</span></div>
+      </div>
+    </section>
+
+    <section class="prose" aria-label={text.about}>
+      {
+        copy.sections.map((sec) => (
+          <>
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => <p>{p}</p>)}
+          </>
+        ))
+      }
+    </section>
+
+    <section class="prose" aria-labelledby="screenshots">
+      <h2 id="screenshots">{text.screenshots}</h2>
+      <div class="gallery">
+        {
+          screenshots.map((sh) => (
+            <figure>
+              <Image src={sh.src} alt={sh.alt} widths={[640, 960]} sizes="(max-width: 640px) 100vw, 296px" loading="lazy" />
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="prose" aria-labelledby="tags">
+      <h2 id="tags">{text.tags}</h2>
+      <ul class="tags">
+        {game.steamTags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    </section>
+
+    <section class="prose" aria-labelledby="requirements">
+      <h2 id="requirements">{text.requirements}</h2>
+      {
+        copy.requirements.map((req) => (
+          <>
+            <h3>{req.os}</h3>
+            <table class="specs">
+              <tbody>
+                {req.rows.map((r) => (
+                  <tr>
+                    <th scope="row">{r.label}</th>
+                    <td>{r.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        ))
+      }
+    </section>
+
+    <section class="prose" aria-labelledby="faq">
+      <h2 id="faq">{text.faq}</h2>
+      <dl class="faq">
+        {
+          copy.faq.map((item) => (
+            <>
+              <dt>{item.q}</dt>
+              <dd>{item.a}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </section>
+  </article>
+</BaseLayout>

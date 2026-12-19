@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { studio } from '../../../data/site';
+import { game, gameCopy as copy } from '../../../data/big-bang-therapy';
+import { art, screenshots } from '../../../data/big-bang-therapy-presskit';
+import { game as rihtim } from '../../../data/rihtim';
+
+const ogImage = {
+  url: '/og/big-bang-therapy.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Big Bang Therapy logo next to a glowing spiral galaxy of neon gems.',
+};
+
+const facts: [string, string, string?][] = [
+  ['Developer', game.developer],
+  ['Publisher', game.publisher],
+  ['Release date', copy.releaseLabel],
+  ['Platforms', `${game.operatingSystems.join(', ')} (Steam)`],
+  ['Genre', game.genres.join(', ')],
+  ['Modes', copy.facts.modes],
+  ['Controller', copy.facts.controller],
+  ['Languages', copy.facts.languages],
+  ['Steam', 'Store page', game.steamUrl],
+  ['Game page', 'trinainteractive.com/big-bang-therapy', `/${game.slug}/`],
+  ['Contact', studio.email, `mailto:${studio.email}`],
+];
+
+const fileType = (file: string) => (file.split('.').pop() ?? '').toUpperCase();
+---
+
+<BaseLayout
+  title="Big Bang Therapy Press Kit | Trina Interactive"
+  description="Press kit for Big Bang Therapy by Trina Interactive: fact sheet, description, screenshots, key art, logo, trailer, gameplay loops and contact details."
+  path={game.pressKitPath}
+  ogImage={ogImage}
+>
+  <article class="section section--wide prose">
+    <h1 class="page-title">{game.name} press kit</h1>
+    <p class="lead">{copy.tagline}</p>
+
+    <div class="cta">
+      <a class="button" href={game.pressKitDrive} rel="noopener">Download all (Google Drive)</a>
+      <a class="button button--ghost" href={`mailto:${studio.email}`}>{studio.email}</a>
+    </div>
+
+    <section aria-labelledby="factsheet">
+      <h2 id="factsheet">Fact sheet</h2>
+      <table class="specs">
+        <tbody>
+          {
+            facts.map(([k, v, href]) => (
+              <tr>
+                <th scope="row">{k}</th>
+                <td>{href ? <a href={href} rel={href.startsWith('http') ? 'noopener' : undefined}>{v}</a> : v}</td>
+              </tr>
+            ))
+          }
+          <tr>
+            <th scope="row">PDF</th>
+            <td>
+              <a href={game.factSheetEn} rel="noopener">Fact sheet (English)</a>,{' '}
+              <a href={game.factSheetTr} rel="noopener" lang="tr" hreflang="tr">Basın bilgileri (Türkçe)</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="description">
+      <h2 id="description">Description</h2>
+      <p>{copy.short}</p>
+      {
+        copy.sections.map((sec) => (
+          <>
+            <h3>{sec.heading}</h3>
+            {sec.paragraphs.map((p) => <p>{p}</p>)}
+          </>
+        ))
+      }
+    </section>
+
+    <section aria-labelledby="videos">
+      <h2 id="videos">Videos</h2>
+      <p>
+        The official trailer is on the <a href={game.steamUrl} rel="noopener">Steam store page</a>. The trailer file
+        (56 seconds, 1080p, 60 fps) and five silent gameplay loops (chain reaction, charge, rocket rain, kin and the
+        LAB) are in the <a href={game.pressKitDrive} rel="noopener">press kit folder</a>. Short gameplay clip:{' '}
+        <a href="/media/big-bang-therapy-chain.mp4">MP4</a>, <a href="/media/big-bang-therapy-chain.webm">WebM (AV1)</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="screenshots">
+      <h2 id="screenshots">Screenshots</h2>
+      <p class="muted">The ten screenshots on the Steam page. Select an image for the full-size file.</p>
+      <div class="gallery">
+        {
+          screenshots.map((s) => (
+            <figure>
+              <a href={s.file}>
+                <Image src={s.src} alt={s.alt} widths={[480, 960]} sizes="(max-width: 600px) 100vw, 300px" loading="lazy" />
+              </a>
+              <figcaption>
+                {s.src.width}×{s.src.height} {fileType(s.file)}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="art">
+      <h2 id="art">Key art and logo</h2>
+      <div class="gallery gallery--fit">
+        {
+          art.map((a) => (
+            <figure>
+              <a href={a.file}>
+                <Image src={a.src} alt={a.alt} widths={[480, 960]} sizes="(max-width: 600px) 100vw, 300px" loading="lazy" />
+              </a>
+              <figcaption>
+                {a.name}, {a.src.width}×{a.src.height} {fileType(a.file)}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="muted" style="margin-top: 16px;">Image credit: {game.name} / {studio.name}</p>
+    </section>
+
+    <section aria-labelledby="studio">
+      <h2 id="studio">About Trina Interactive</h2>
+      <p>
+        Trina Interactive is a small independent game studio and the developer and publisher of {game.name}.
+        Website: <a href="/">trinainteractive.com</a>. Contact: <a href={`mailto:${studio.email}`}>{studio.email}</a>.
+      </p>
+      <p>
+        Other press kits: <a href={rihtim.pressKitPath}>{rihtim.name}</a>, <a href="/presskit/">Slots &amp; Skulls</a>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

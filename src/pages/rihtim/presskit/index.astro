@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { studio } from '../../../data/site';
 import { game, gameCopy as copy } from '../../../data/rihtim';
 import { art, demoScreenshots, fullGameScreenshots } from '../../../data/rihtim-presskit';
+import { game as bigBangTherapy } from '../../../data/big-bang-therapy';
 
 const ogImage = {
   url: '/og/rihtim.jpg',
@@ -148,7 +149,10 @@ const fileType = (file: string) => (file.split('.').pop() ?? '').toUpperCase();
         Trina Interactive is a small independent game studio and the developer and publisher of {game.name}.
         Website: <a href="/">trinainteractive.com</a>. Contact: <a href={`mailto:${studio.email}`}>{studio.email}</a>.
       </p>
-      <p>Other press kits: <a href="/presskit/">Slots &amp; Skulls</a>.</p>
+      <p>
+        Other press kits: <a href={bigBangTherapy.pressKitPath}>{bigBangTherapy.name}</a>,{' '}
+        <a href="/presskit/">Slots &amp; Skulls</a>.
+      </p>
     </section>
   </article>
 </BaseLayout>

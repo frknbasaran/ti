@@ -17,8 +17,15 @@ const navItems = [
   { href: `/${game.slug}/`, label: game.name },
   { href: game.wikiPath, label: ui.wiki },
   ...(projectR.listed ? [{ href: `/${projectR.slug}/`, label: projectR.name }] : []),
-  // One Press Kit link: RIHTIM's on its own pages, the Slots & Skulls kit everywhere else.
-  { href: current.startsWith(`/${rihtim.slug}/`) ? rihtim.pressKitPath : '/presskit/', label: ui.pressKit },
+  // One Press Kit link: RIHTIM's and Big Bang Therapy's on their own pages, the Slots & Skulls kit everywhere else.
+  {
+    href: current.startsWith(`/${rihtim.slug}/`)
+      ? rihtim.pressKitPath
+      : current.startsWith(`/${bigBangTherapy.slug}/`)
+        ? bigBangTherapy.pressKitPath
+        : '/presskit/',
+    label: ui.pressKit,
+  },
   ...(hasPosts ? [{ href: '/devlog/', label: ui.devlog }] : []),
 ];
 // The longest link that prefixes the page is current, so Wiki stays marked on

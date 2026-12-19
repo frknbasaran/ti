@@ -15,6 +15,11 @@ export const game = {
   name: 'Big Bang Therapy',
   steamUrl: 'https://store.steampowered.com/app/5738660/Big_Bang_Therapy/',
   steamAppId: 5738660,
+  pressKitPath: '/big-bang-therapy/presskit/',
+  /** Public Google Drive folder "Press Kit - Big Bang Therapy" and its two fact sheets. */
+  pressKitDrive: 'https://drive.google.com/drive/folders/1M5oojTbRgItMYfoie4O5ZKtaD_skVmV-?usp=sharing',
+  factSheetEn: 'https://drive.google.com/file/d/1VsE_mcI-GGUXCcV0l6hpK7B9HiqyQngk/view',
+  factSheetTr: 'https://drive.google.com/file/d/10Y8Z-X3mGraTrOgMY8oIBQXen2SZPr64/view',
   developer: 'Trina Interactive',
   publisher: 'Trina Interactive',
   /** From Steam: "Coming soon", Q1 2027. */

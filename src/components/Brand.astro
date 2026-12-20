@@ -22,6 +22,7 @@ const { isHome } = Astro.props;
         <img class="wordmark" src={logo.src} width={logo.width} height={logo.height} alt={studio.name} />
         <img class="gem" src={pati.src} width={pati.width} height={pati.height} alt={ui.logoAlt} />
       </h1>
+      <p class="slogan">{studio.slogan}</p>
     </header>
   ) : (
     <header class="brand brand--small">

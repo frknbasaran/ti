@@ -5,6 +5,7 @@ export const SITE_URL = 'https://trinainteractive.com';
 
 export const studio = {
   name: 'Trina Interactive',
+  slogan: 'Made with care. Shaped by taste.',
   url: `${SITE_URL}/`,
   email: 'hi@trinainteractive.com',
   logo: `${SITE_URL}/logo.png`,
